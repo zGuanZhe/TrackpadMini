@@ -21,6 +21,10 @@ cat > "$PLIST" <<EOF
 <dict>
     <key>Label</key>
     <string>$LABEL</string>
+    <key>AssociatedBundleIdentifiers</key>
+    <array>
+        <string>com.guan.TrackpadMini</string>
+    </array>
     <key>ProgramArguments</key>
     <array>
         <string>$BIN</string>
@@ -39,6 +43,8 @@ cat > "$PLIST" <<EOF
 </plist>
 EOF
 
+launchctl enable "gui/$UID_NUM/$LABEL" 2>/dev/null || true
 launchctl bootout "gui/$UID_NUM/$LABEL" 2>/dev/null || true
+sleep 0.5
 launchctl bootstrap "gui/$UID_NUM" "$PLIST"
 echo "Installed and started LaunchAgent: $LABEL"
